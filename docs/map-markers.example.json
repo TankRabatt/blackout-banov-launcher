@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Händler Nord",
+    "category": "Händler",
+    "x": 7500,
+    "z": 8300,
+    "note": "Waffen und Munition"
+  },
+  {
+    "name": "Händler Süd",
+    "category": "Händler",
+    "x": 4200,
+    "z": 2100,
+    "note": "Essen und Medizin"
+  },
+  {
+    "name": "Flugplatz",
+    "category": "Events",
+    "x": 9800,
+    "z": 5600,
+    "note": "Airdrop-Gebiet"
+  }
+]
