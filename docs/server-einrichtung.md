@@ -2,6 +2,9 @@
 
 Ausführliche Anleitung für Server-Betreiber (Konfiguration, Uptime-Agent, Mod-Download, Absicherung, Diagnose, Discord-Status). Den Überblick über das Projekt gibt die [README](../README.md).
 
+> [!NOTE]
+> **Der Launcher ist noch im Aufbau.** Funktionen und Einstellungen können sich ändern.
+
 ## Was er kann
 
 - **Live-Status** des Servers: online/offline, Spielerzahl mit Slot-Balken, Ping, Map, Version, Spielzeit im Spiel, BattlEye/1st-Person-Flags
@@ -128,7 +131,7 @@ Beim ersten Start (oder wenn Spielername oder DayZ-Ordner fehlen) führt ein Ass
 
 ### Sprache (Deutsch/Englisch)
 
-Die Oberfläche gibt es auf Deutsch und Englisch. Standard ist „Automatisch“ (deutsches Windows → Deutsch, sonst Englisch); in den Einstellungen unter „Sprache“ lässt es sich festlegen. Die Texte stehen in `src/i18n-en.js` (Schlüssel = deutscher Text), die Änderungsliste hat zusätzlich `changes_en` in `changelog.json`. `npm test` prüft, dass jeder deutsche Text eine englische Entsprechung hat. Neue Texte im Quelltext immer als `t('Deutscher Text')` schreiben und die englische Zeile in `src/i18n-en.js` ergänzen. Die Diagnose bleibt bewusst Deutsch (für den Support).
+Die Oberfläche gibt es auf Deutsch und Englisch. Standard ist „Automatisch“ (deutsches Windows → Deutsch, sonst Englisch); in den Einstellungen unter „Sprache“ lässt es sich festlegen. Die Diagnose bleibt bewusst Deutsch (für den Support).
 
 ### Mods prüfen und reparieren
 
@@ -201,63 +204,7 @@ Hinter dem Status steht, wie lange der Ausfall schon dauert. Am genauesten arbei
 | Startparameter | Schnellerer Menüstart (`-world=empty`), Fenstermodus (`-window`), Intro überspringen (`-nosplash`), CPU-Kerne (`-cpuCount`), max. RAM (`-maxMem`), eigene Parameter |
 | Launcher | Nach Spielstart minimieren / schließen / offen lassen, Abfrageintervall (5–120 s), mit Windows starten |
 
-## 2. Starten
-
-Voraussetzung: [Node.js](https://nodejs.org) (LTS).
-
-```bat
-npm install
-npm start
-```
-
-## 3. Als .exe bauen
-
-```bat
-npm run dist
-```
-
-Ergebnis: `dist\Blackout-Banov-Launcher-Setup.exe` – ein normaler **Windows-Installer**:
-
-- Spieler starten die Setup-Datei, wählen den Ordner (Standard: nur für den aktuellen Benutzer, kein Admin nötig) und bekommen Desktop- und Startmenü-Verknüpfung.
-- **Deinstallieren:** Windows-Einstellungen → Apps → „Blackout Banov Launcher“ → Deinstallieren. Die persönlichen Einstellungen (`%APPDATA%\Blackout Banov Launcher`) bleiben dabei erhalten, damit eine Neuinstallation sie wiederfindet.
-- **Updates:** Der Launcher lädt die neue Setup-Datei vom GitHub-Release und installiert sie selbst über die bestehende Installation (ohne Fenster) und startet neu. Wer noch die alte portable Version hat, bekommt beim ersten Update den Installer angezeigt und wechselt damit einmalig auf die installierte Version; die alte portable .exe kann danach gelöscht werden.
-- Die `server.config.json` ist im Installer eingebaut. Eine `server.config.json` **im Installationsordner** (neben der .exe) hat Vorrang.
-
-## 4. Automatische Updates
-
-Der Launcher fragt **beim Start**, danach alle `updateCheckSeconds` (Standard 300 s = 5 Minuten) und auf Klick auf **„Nach Updates suchen“** (Fußzeile) die `updateUrl` ab. Gibt es dort eine höhere Version, erscheint oben ein Banner **„Update x.y.z verfügbar“**. Die Fußzeile zeigt, wann zuletzt geprüft wurde oder ob der Update-Server nicht erreichbar ist. Ein Klick auf *Jetzt aktualisieren* lädt die neue .exe herunter, prüft die Prüfsumme, ersetzt die alte Datei und startet den Launcher neu. Spieler-Einstellungen bleiben erhalten.
-
-`updateUrl` in `server.config.json` kann sein:
-
-1. **Eine `version.json`** auf deinem Webspace (https):
-   ```json
-   {
-     "version": "1.2.0",
-     "url": "https://dein-server.de/launcher/Blackout-Banov-Launcher.exe",
-     "sha256": "…",
-     "notes": "Was ist neu?",
-     "minVersion": "1.1.0"
-   }
-   ```
-   `minVersion` ist optional: Ist die installierte Version älter, wird es ein **Pflicht-Update** und der Spielen-Button bleibt gesperrt.
-2. **GitHub Releases** (empfohlen, kostenlos): `https://api.github.com/repos/<Besitzer>/<Repo>/releases/latest` – die erste `.exe` im Release wird geladen, die Prüfsumme kommt von GitHub. Neues Release anlegen: Repository öffnen → *Releases* → *Draft a new release* → Tag z. B. `v1.4.0` (muss zur `version` in `package.json` passen) → die `.exe` hochladen → *Publish release*. Der Launcher nutzt bedingte Anfragen (ETag), das Abfrage-Limit von GitHub reicht auch bei vielen Spielern.
-
-**Ablauf bei einer Änderung:** `version` in `package.json` erhöhen → `npm run dist` → `npm run release -- https://dein-server.de/launcher/Blackout-Banov-Launcher.exe "Was ist neu?"` (erzeugt `dist\version.json` inkl. Prüfsumme) → `.exe` und `version.json` hochladen. Spätestens nach 5 Minuten (oder sofort per „Nach Updates suchen“) zeigt jeder laufende Launcher das Update an.
-
-**Eingetragen für dieses Projekt:** `https://api.github.com/repos/TankRabatt/blackout-banov-launcher/releases/latest` (Repository `TankRabatt/blackout-banov-launcher`). Release-Ablauf bei jeder neuen Version: Tag `v<version>` (z. B. `v1.5.0`) anlegen, die `.exe` als Datei anhängen, *Publish release* – das Release muss „Latest“ sein (kein Pre-release, kein Draft). Die Versionsnummer im Tag muss höher sein als die in den laufenden Launchern.
-
-**Release per Doppelklick:** `tools\Release-veroeffentlichen.bat` (Programm `tools\publish-release.ps1`).
-
-Nach jeder Änderung legt Claude die neue Version im Ordner `release` ab: `release.json` (Version, Kurzbeschreibung, Liste der Änderungen, Prüfsumme) und die `.exe` in Teilen (`Blackout-Banov-Launcher.part01` …, wegen der 30-MB-Grenze der Ordner-Übertragung). Das Programm baut daraus die `.exe` zusammen, prüft die Prüfsumme und **erstellt die Beschreibung automatisch**: ein Satz Kurzbeschreibung (erscheint im Update-Banner der Spieler) plus die Liste „Das ist neu“ mit allen Änderungen seit dem letzten Release. Du bestätigst nur mit `J`; mit `B` kannst du die Beschreibung durch einen eigenen Text ersetzen, mit `N` brichst du ab. Veröffentlicht wird mit Tag, Titel und `--latest`. Es bricht ab, wenn die Teile unvollständig sind oder die Version nicht höher ist als die bereits veröffentlichte.
-
-**Aufräumen:** Beim Start entfernt es Reste früherer Versionen im Ordner `release`. Nach erfolgreichem Veröffentlichen löscht es dort Teile und die zusammengebaute `.exe` und bietet an, alte `Blackout-Banov-Launcher-*.exe` aus `Downloads` und `Desktop` in den Papierkorb zu verschieben (nur Versionen bis zur gerade veröffentlichten). Antwortest du beim Bestätigen mit `N`, bleibt die fertige `.exe` im Ordner `release` zum Ausprobieren liegen.
-
-Ohne Ordner `release` nimmt das Programm die **höchste** Version aus `Downloads`/`Desktop`. Beim ersten Start installiert es das GitHub-Programm `gh` (über winget) und öffnet den Browser zur Anmeldung bei GitHub.
-
-Wichtig: Die Update-Adresse ist in der .exe eingebaut. Spieler, die eine .exe **ohne** `updateUrl` haben (alle bisherigen Versionen), müssen einmalig die neue .exe laden, die die Adresse enthält. Ab dann läuft alles automatisch.
-
 ## Hinweise
 
 - Einstellungen der Spieler (DayZ-Ordner, Name, Startparameter) liegen unter `%APPDATA%\Blackout Banov Launcher\settings.json`.
 - Mods werden unter `<Steam-Bibliothek>\steamapps\workshop\content\221100\<ID>` erwartet; installiert werden sie weiterhin über Steam (Abonnieren im Workshop).
-- Test der Serverabfrage ohne Server: `npm test`

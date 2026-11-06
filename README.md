@@ -8,21 +8,22 @@ Live-Status, Mods automatisch über Steam, Karte, Restart-Countdown und Start mi
 [![Neueste Version](https://img.shields.io/github/v/release/TankRabatt/blackout-banov-launcher?label=Version&color=dda662)](https://github.com/TankRabatt/blackout-banov-launcher/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/TankRabatt/blackout-banov-launcher/total?color=dda662)](https://github.com/TankRabatt/blackout-banov-launcher/releases)
 ![Plattform](https://img.shields.io/badge/Windows-10%20%2F%2011-blue)
-![Electron](https://img.shields.io/badge/Electron-NSIS--Installer-47848f)
 ![Sprachen](https://img.shields.io/badge/Sprachen-Deutsch%20%7C%20English-green)
 
 [**⬇ Download**](https://github.com/TankRabatt/blackout-banov-launcher/releases/latest) ·
 [Funktionen](#funktionen) ·
 [Installation](#installation-für-spieler) ·
 [Für Server-Betreiber](#für-server-betreiber) ·
-[Fehlerbehebung](#fehlerbehebung) ·
-[Entwicklung](#entwicklung)
+[Fehlerbehebung](#fehlerbehebung)
 
 ![Übersicht](docs/screenshots/uebersicht.png)
 
 <sub>Screenshots mit Beispieldaten.</sub>
 
 </div>
+
+> [!NOTE]
+> **Der Launcher ist noch im Aufbau.** Funktionen, Oberfläche und Einstellungen können sich deshalb jederzeit ändern. Diese Beschreibung kann dem Stand der aktuellen Version daher etwas hinterherhinken.
 
 ---
 
@@ -36,10 +37,8 @@ Live-Status, Mods automatisch über Steam, Karte, Restart-Countdown und Start mi
 6. [Für Server-Betreiber](#für-server-betreiber)
 7. [Datenschutz und Sicherheit](#datenschutz-und-sicherheit)
 8. [Fehlerbehebung](#fehlerbehebung)
-9. [Entwicklung](#entwicklung)
-10. [Veröffentlichen eines Updates](#veröffentlichen-eines-updates)
-11. [Bekannte Einschränkungen](#bekannte-einschränkungen)
-12. [Hinweise](#hinweise)
+9. [Bekannte Einschränkungen](#bekannte-einschränkungen)
+10. [Hinweise](#hinweise)
 
 ---
 
@@ -55,7 +54,6 @@ Der Launcher ist als normales Programm mit Installer und Deinstallation gebaut. 
 |---|---|
 | **Spieler** | [Installation](#installation-für-spieler) und [So benutzt du den Launcher](#so-benutzt-du-den-launcher) |
 | **Server-Betreiber** | [Für Server-Betreiber](#für-server-betreiber) und die ausführliche [Server-Einrichtung](docs/server-einrichtung.md) |
-| **Entwickler** | [Entwicklung](#entwicklung) |
 
 ---
 
@@ -159,7 +157,7 @@ Ist Steam nicht erreichbar, sagt der Launcher das und du kannst die Mods über *
 
 ## Für Server-Betreiber
 
-Der Launcher wird über die Datei **`server.config.json`** an deinen Server angepasst. Sie wird beim Bauen in das Programm gelegt und liegt danach bei der installierten Version im Ordner `resources`. Eine Datei neben der `.exe` hat Vorrang.
+Der Launcher wird über die Datei **`server.config.json`** an deinen Server angepasst. Sie liegt bei der installierten Version im Ordner `resources`. Eine Datei neben der `.exe` hat Vorrang.
 
 > Die ausführliche Schritt-für-Schritt-Anleitung (Uptime-Agent, Firewall, Absicherung, Mod-Liste, Discord-Status) steht in **[docs/server-einrichtung.md](docs/server-einrichtung.md)**. Hier folgt die Kurzfassung.
 
@@ -219,7 +217,7 @@ Der Launcher wird über die Datei **`server.config.json`** an deinen Server ange
 
 ### Uptime-Agent
 
-Das Steam-Query-Protokoll liefert keine Uptime, keine Mod-Liste und keine Spielernamen. Dafür läuft auf dem Server-Rechner ein kleiner Agent (Ordner [`server-agent`](server-agent)), der drei Dinge meldet:
+Das Steam-Query-Protokoll liefert keine Uptime, keine Mod-Liste und keine Spielernamen. Dafür läuft auf dem Server-Rechner ein kleiner Agent (Ordner `server-agent`), der drei Dinge meldet:
 
 - **Server-Uptime** (Startzeit des Prozesses `DayZServer_x64.exe`)
 - **Mod-Liste** aus dem `-mod=`-Startparameter, mit Workshop-IDs und Namen
@@ -322,89 +320,6 @@ Einstellungen → Hilfe bei Problemen → **Diagnose kopieren** oder **Problem m
 
 ---
 
-## Entwicklung
-
-Der Launcher ist eine **Electron**-Anwendung (Node.js, ohne Frontend-Framework). Die Mod-Downloads laufen über `steamworks.js` in einem eigenen Hilfsprozess.
-
-### Voraussetzungen und Start
-
-```bash
-git clone https://github.com/TankRabatt/blackout-banov-launcher.git
-cd blackout-banov-launcher
-npm install
-npm start          # Launcher starten
-npm test           # alle Tests
-```
-
-### Installer bauen
-
-```bash
-npx electron-builder --win nsis -c.win.signAndEditExecutable=false -p never
-```
-
-Das Ergebnis liegt in `dist/` als `Blackout-Banov-Launcher-Setup.exe`. Unter Linux braucht der NSIS-Bau **Wine**. Die Fehlermeldung `Cannot read properties of null (reading 'channel')` am Ende ist harmlos, solange die Setup-Datei da ist. Auf Windows läuft `npm run dist`.
-
-### Projektstruktur
-
-```
-├── main.js                  Hauptprozess: Status-Abfrage, Einstellungen, Start, Mod-Download, Updates
-├── preload.js               sichere Brücke zwischen Hauptprozess und Oberfläche
-├── renderer/                Oberfläche (index.html, app.js, styles.css)
-├── src/                     Module des Hauptprozesses
-│   ├── a2s.js               Steam-Query (Spielerzahl, Ping, Map)
-│   ├── status.js            Statusautomat: online / restart / starting / down
-│   ├── schedule.js          Restart-Plan und Countdown
-│   ├── uptime.js            Abfrage des Uptime-Agenten
-│   ├── steam.js, steamdl.js, steam-helper.js, workshop.js   Steam- und Mod-Logik
-│   ├── mapdata.js           Karte und Marker
-│   ├── peak.js              dauerhaft gespeicherte Spieler-Spitze
-│   ├── discord.js           Discord-Status (Rich Presence)
-│   ├── support.js           „Problem melden“ per Webhook
-│   ├── diagnose.js, dayzlogs.js, sysinfo.js, nettest.js     Diagnose und Verbindungstest
-│   ├── updater.js           Selbst-Update
-│   ├── presets.js           Leistungs-Voreinstellungen
-│   └── i18n.js, i18n-en.js  Übersetzungen
-├── server-agent/            Agent für den Server-Rechner (PowerShell / Python)
-├── installer/installer.nsh  zusätzliche Installer-Schritte
-├── tools/                   Hilfsprogramme zum Veröffentlichen
-├── test/                    Tests
-├── docs/                    Anleitungen, Beispiel-Marker, Screenshots
-├── server.config.json       Einstellungen für deinen Server
-└── changelog.json           Änderungsliste (Deutsch und Englisch)
-```
-
-### Tests
-
-`npm test` führt alle Testdateien aus, darunter Abfrage-Protokoll, Statusautomat, Restart-Plan, Updater, Steam- und Mod-Logik, Diagnose, Karte, Spieler-Spitze und die Vollständigkeit der Übersetzungen. Für den Agenten gibt es zusätzlich `test/agent-guard.test.ps1` (benötigt PowerShell).
-
-### Übersetzungen
-
-Alle Texte in der Oberfläche stehen als deutscher Satz im Code, geschrieben als `t('Deutscher Text')`. Die englische Entsprechung steht in `src/i18n-en.js`. Der Test prüft, dass keine Übersetzung fehlt. Die Änderungsliste hat dazu in `changelog.json` je Eintrag `changes` (Deutsch) und `changes_en` (Englisch).
-
-### Neue Version vorbereiten
-
-1. Änderung machen und `npm test` ausführen.
-2. `version` in `package.json` erhöhen (muss höher sein als die zuletzt veröffentlichte).
-3. Oben in `changelog.json` einen Eintrag mit kurzen Sätzen für Spieler ergänzen.
-4. Installer bauen und [veröffentlichen](#veröffentlichen-eines-updates).
-
----
-
-## Veröffentlichen eines Updates
-
-Der Launcher sucht über `updateUrl` nach dem **neuesten GitHub-Release**. Ein Release besteht aus dem Installer `Blackout-Banov-Launcher-Setup-<Version>.exe`. Die Release-Beschreibung ist die Änderungsliste, die der Launcher den Spielern zeigt.
-
-Im Ordner `tools` liegen Hilfsprogramme für Windows:
-
-| Datei | Zweck |
-|---|---|
-| `Release-veroeffentlichen.bat` | Baut aus dem Ordner `release` die Installer-Datei zusammen, prüft die Prüfsumme, erstellt die Beschreibung automatisch und veröffentlicht das Release (fragt vorher nach). |
-| `Release-veroeffentlichen-automatisch.bat` | Dasselbe ohne Rückfragen. |
-
-Voraussetzung ist die GitHub CLI (`gh`), die bei Bedarf installiert wird, und eine einmalige Anmeldung bei GitHub. Danach räumt das Programm den Ordner `release` auf. Sobald ein Release veröffentlicht ist, bekommen alle Spieler beim nächsten Start das Update angeboten.
-
----
-
 ## Bekannte Einschränkungen
 
 - **Nur Windows.** Linux und macOS werden nicht unterstützt.
@@ -426,6 +341,6 @@ Voraussetzung ist die GitHub CLI (`gh`), die bei Bedarf installiert wird, und ei
 
 <div align="center">
 
-**Blackout Banov** · gebaut mit Electron · Fragen und Probleme gern über den Discord-Server oder als [Issue](https://github.com/TankRabatt/blackout-banov-launcher/issues)
+**Blackout Banov** · Fragen und Probleme gern über den Discord-Server oder als [Issue](https://github.com/TankRabatt/blackout-banov-launcher/issues)
 
 </div>
