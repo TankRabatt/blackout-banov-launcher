@@ -15,7 +15,6 @@ Live-Status, Mods automatisch über Steam, Karte, Restart-Countdown und Start mi
 [**⬇ Download**](https://github.com/TankRabatt/blackout-banov-launcher/releases/latest) ·
 [Funktionen](#funktionen) ·
 [Installation](#installation-für-spieler) ·
-[Für Server-Betreiber](#für-server-betreiber) ·
 [Fehlerbehebung](#fehlerbehebung)
 
 ![Übersicht](docs/screenshots/uebersicht.png)
@@ -36,11 +35,10 @@ Live-Status, Mods automatisch über Steam, Karte, Restart-Countdown und Start mi
 3. [Funktionen](#funktionen)
 4. [Installation (für Spieler)](#installation-für-spieler)
 5. [So benutzt du den Launcher](#so-benutzt-du-den-launcher)
-6. [Für Server-Betreiber](#für-server-betreiber)
-7. [Datenschutz und Sicherheit](#datenschutz-und-sicherheit)
-8. [Fehlerbehebung](#fehlerbehebung)
-9. [Bekannte Einschränkungen](#bekannte-einschränkungen)
-10. [Hinweise](#hinweise)
+6. [Datenschutz und Sicherheit](#datenschutz-und-sicherheit)
+7. [Fehlerbehebung](#fehlerbehebung)
+8. [Bekannte Einschränkungen](#bekannte-einschränkungen)
+9. [Hinweise](#hinweise)
 
 ---
 
@@ -55,7 +53,6 @@ Der Launcher ist als normales Programm mit Installer und Deinstallation gebaut. 
 | Du bist … | Dann lies … |
 |---|---|
 | **Spieler** | [Installation](#installation-für-spieler) und [So benutzt du den Launcher](#so-benutzt-du-den-launcher) |
-| **Server-Betreiber** | [Für Server-Betreiber](#für-server-betreiber) und die ausführliche [Server-Einrichtung](docs/server-einrichtung.md) |
 
 ---
 
