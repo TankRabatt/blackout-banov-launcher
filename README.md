@@ -1,12 +1,14 @@
 <div align="center">
 
+<img src="docs/logo.png" alt="Blackout Banov Logo" width="140">
+
 # Blackout Banov Launcher
 
 **Der eigene DayZ-Launcher für den Server „Blackout Banov“**
 Live-Status, Mods automatisch über Steam, Karte, Restart-Countdown und Start mit einem Klick.
 
-[![Neueste Version](https://img.shields.io/github/v/release/TankRabatt/blackout-banov-launcher?label=Version&color=dda662)](https://github.com/TankRabatt/blackout-banov-launcher/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/TankRabatt/blackout-banov-launcher/total?color=dda662)](https://github.com/TankRabatt/blackout-banov-launcher/releases)
+[![Neueste Version](https://img.shields.io/github/v/release/TankRabatt/blackout-banov-launcher?label=Version&color=ff2e2e)](https://github.com/TankRabatt/blackout-banov-launcher/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/TankRabatt/blackout-banov-launcher/total?color=ff2e2e)](https://github.com/TankRabatt/blackout-banov-launcher/releases)
 ![Plattform](https://img.shields.io/badge/Windows-10%20%2F%2011-blue)
 ![Sprachen](https://img.shields.io/badge/Sprachen-Deutsch%20%7C%20English-green)
 
@@ -18,7 +20,7 @@ Live-Status, Mods automatisch über Steam, Karte, Restart-Countdown und Start mi
 
 ![Übersicht](docs/screenshots/uebersicht.png)
 
-<sub>Screenshots mit Beispieldaten.</sub>
+<sub>Screenshots mit Beispieldaten (Stand Version 1.17).</sub>
 
 </div>
 
@@ -46,7 +48,7 @@ Live-Status, Mods automatisch über Steam, Karte, Restart-Countdown und Start mi
 
 Der **Blackout Banov Launcher** ist ein Windows-Programm für Spieler eines modded DayZ-PvP-Servers (Map **Banov**). Er zeigt auf einen Blick, ob der Server läuft, wie viele Spieler online sind und wann der nächste Restart kommt. Er sorgt dafür, dass alle nötigen Workshop-Mods installiert und aktuell sind, und startet DayZ mit den richtigen Parametern direkt auf den Server.
 
-Der Launcher ist als normales Programm mit Installer und Deinstallation gebaut. Er aktualisiert sich selbst, sobald hier bei GitHub eine neue Version veröffentlicht wird.
+Der Launcher ist als normales Programm mit Installer und Deinstallation gebaut. Er aktualisiert sich selbst, sobald hier bei GitHub eine neue Version veröffentlicht wird. Das Design nutzt die Farben des Blackout-Banov-Logos: Schwarz, Grau und Rot.
 
 **Für wen ist was?**
 
@@ -67,9 +69,11 @@ Der Launcher ist als normales Programm mit Installer und Deinstallation gebaut. 
 |---|---|
 | ![Mods](docs/screenshots/mods.png) | ![Karte](docs/screenshots/karte.png) |
 
-| Einstellungen |
-|---|
-| ![Einstellungen](docs/screenshots/einstellungen.png) |
+| Neuigkeiten | Einstellungen |
+|---|---|
+| ![Neuigkeiten](docs/screenshots/neuigkeiten.png) | ![Einstellungen](docs/screenshots/einstellungen.png) |
+
+Im Mods-Reiter oben ist die Hinweisleiste für einen neuen Server-Mod zu sehen, darunter ein beschädigter Mod mit **Reparieren**, ein Mod mit Update und ein neuer Mod mit **Herunterladen**.
 
 ---
 
@@ -86,8 +90,11 @@ Der Launcher ist als normales Programm mit Installer und Deinstallation gebaut. 
 ### Mods
 - **Automatischer Download beim Klick auf SPIELEN:** Fehlende Mods werden über den laufenden Steam-Client abonniert und heruntergeladen. Der Fortschritt steht am Button und im Mods-Reiter. Danach startet DayZ von selbst. Es werden **keine Steam-Zugangsdaten** abgefragt.
 - **Mod-Liste vom Server:** Der Agent liest die `-mod=`-Liste des laufenden Servers aus, die Reihenfolge stimmt automatisch.
-- **Update-Erkennung:** Mods mit neuer Version sind blau als „Update verfügbar“ markiert. Pro Mod gibt es **Aktualisieren**, oben **Updates herunterladen (n)** für alle.
-- **Mods prüfen und reparieren:** Erkennt unvollständige oder beschädigte Mods und lädt sie bei Bedarf neu.
+- **Neue Server-Mods sofort sichtbar:** Kommt auf dem Server ein Mod dazu, erscheint oben im Launcher eine Hinweisleiste („Neuer Mod auf dem Server“) mit **Mod herunterladen**. Der Mod ist im Mods-Reiter markiert („Neu auf dem Server“) und hat einen eigenen Button **Herunterladen**. Im Reiter gibt es außerdem **Fehlende Mods herunterladen** für alle auf einmal.
+- **Update-Erkennung:** Mods mit neuer Version sind als „Update verfügbar“ markiert. Pro Mod gibt es **Aktualisieren**, oben **Updates herunterladen (n)** für alle.
+- **Beschädigte Mods erkennen und reparieren:** Der Launcher prüft installierte Mods im Hintergrund. Unvollständige oder beschädigte Mods werden rot als „Beschädigt“ markiert. Mit **Reparieren** (pro Mod) oder **Mods reparieren** (alle) werden sie über Steam neu geladen.
+- **Mod-Liste neu lesen:** Der Knopf holt die aktuelle Liste sofort vom Server. Das passiert auch automatisch beim Öffnen des Mods-Reiters. Ist die Liste nicht live (Server offline, Agent nicht erreichbar), nennt der Launcher den Grund und den Zeitpunkt der letzten Abfrage.
+- **Mods ohne Workshop-ID** (selbst gebaute Mods), die der Server lädt, werden im Mods-Reiter namentlich genannt. Der Launcher kann sie nicht herunterladen, Spieler müssen sie von Hand installieren.
 - Fehlende Mods lassen sich auch per **In Steam öffnen** oder über eine Workshop-Sammlung holen.
 
 ### Spielstart
@@ -140,9 +147,9 @@ Der Launcher ist als normales Programm mit Installer und Deinstallation gebaut. 
 |---|---|
 | **Übersicht** | Spielerzahl, Ping, Server-Uptime, nächster Restart, Map, Spielzeit bzw. Spieler-Spitze und der Spielerverlauf |
 | **Spieler** | Wer ist gerade online, mit Suche und Verweildauer |
-| **Mods** | Alle Server-Mods mit Status (Installiert, Fehlt, Lädt, Update verfügbar, Beschädigt) und den Buttons zum Laden, Aktualisieren, Prüfen |
+| **Mods** | Alle Server-Mods mit Status (Installiert, Fehlt, Lädt, Update verfügbar, Beschädigt, Neu auf dem Server) und den Buttons zum Herunterladen, Aktualisieren, Reparieren, „Mod-Liste neu lesen“ und Prüfen |
 | **Karte** | Rasterkarte mit Zoom, Suche und Markern |
-| **Neuigkeiten** | Änderungsliste des Launchers |
+| **Neuigkeiten** | Änderungsliste des Launchers (nach einem Update erscheint einmalig ein Hinweis „Neu in Version …“) |
 | **Einstellungen** | DayZ-Ordner, Name, Startparameter, Sprache, Discord-Status, Hilfe bei Problemen |
 
 **Ablauf beim Klick auf SPIELEN**
@@ -151,7 +158,7 @@ Der Launcher ist als normales Programm mit Installer und Deinstallation gebaut. 
 2. Fehlende oder veraltete Mods werden über Steam geladen. **ABBRECHEN** stoppt das jederzeit.
 3. DayZ startet mit allen Parametern und verbindet sich direkt mit dem Server.
 
-Ist Steam nicht erreichbar, sagt der Launcher das und du kannst die Mods über **In Steam öffnen** manuell abonnieren.
+Ist Steam nicht erreichbar, sagt der Launcher das und du kannst die Mods über **In Steam öffnen** manuell abonnieren. Du kannst Mods auch schon vorher laden: über die Hinweisleiste bei einem neuen Server-Mod oder im Mods-Reiter über **Fehlende Mods herunterladen**.
 
 ---
 
@@ -244,7 +251,9 @@ Der Launcher zeigt den Countdown zum nächsten Restart. Ist die Zeit erreicht, s
 
 ### Mods
 
-Es gibt zwei Quellen für die Mod-Liste: die automatische Liste vom Agenten (`modsFromServer: true`, empfohlen) oder die feste Liste in `mods`. Ist der Agent kurz nicht erreichbar, nutzt der Launcher die zuletzt gelesene Liste. Selbst gebaute Mods ohne Workshop-ID kann der Agent nicht melden. Spieler müssen sie von Hand installieren.
+Es gibt zwei Quellen für die Mod-Liste: die automatische Liste vom Agenten (`modsFromServer: true`, empfohlen) oder die feste Liste in `mods`. Ist der Agent kurz nicht erreichbar, nutzt der Launcher die zuletzt gelesene Liste. Selbst gebaute Mods ohne Workshop-ID kann der Agent nicht als Download melden. Der Launcher nennt sie im Mods-Reiter namentlich (der Agent führt sie unter `modsUnknown`), Spieler müssen sie von Hand installieren.
+
+**Neue Mods auf dem Server:** Der Agent liest die Mod-Liste aus dem laufenden Server-Prozess. Ein neu installierter Mod erscheint im Launcher deshalb erst, **nachdem der Server mit dem neuen `-mod=` neu gestartet wurde**. Dann zeigt der Launcher bei jedem Spieler die Hinweisleiste mit Download-Button. Wer es eilig hat, klickt im Mods-Reiter auf **Mod-Liste neu lesen**. Damit der Download möglich ist, braucht der Mod eine `publishedid` in seiner `meta.cpp` (jeder Workshop-Mod hat sie).
 
 Der **Download** läuft über die Steam-Schnittstelle `ISteamUGC` des laufenden Steam-Clients des Spielers, mit derselben Wirkung wie „Abonnieren“ im Workshop. Zugangsdaten werden nie abgefragt. Spieler können den Automatismus in den Einstellungen abschalten.
 
@@ -306,6 +315,9 @@ Der Agent läuft nicht, TCP 8089 ist gesperrt oder der Schlüssel passt nicht. A
 **Mods werden nicht heruntergeladen.**
 Steam muss laufen und angemeldet sein, und DayZ muss in der Bibliothek stehen. Sonst bleibt der Weg über **In Steam öffnen**. Der Download selbst läuft in Steam, bei großen Mods kann er dauern. Mit **Mods prüfen** und **Reparieren** lassen sich beschädigte Mods neu laden.
 
+**Der Launcher zeigt weniger Mods als zum Beispiel CFTools.**
+Der Launcher liest die Liste vom Server-Prozess. Steht im Mods-Reiter „Zuletzt vom Server gelesen“, ist das die zwischengespeicherte Liste, die Gründe nennt der Launcher dort. Meist fehlt der **Neustart des Servers** nach dem Hinzufügen des Mods, oder der Mod hat **keine Workshop-ID** (dann steht er in der Liste der Mods ohne Workshop-ID). **Mod-Liste neu lesen** holt den aktuellen Stand sofort. Zeigt CFTools zusätzlich eine Warnung zur A2S-Rules-Größe, kann laut CFTools der Eintrag `steamProtocolMaxDataSize = 2048` in der Server-Konfiguration helfen. Das betrifft die Mod-Liste im Server-Browser und in CFTools, nicht den Launcher.
+
 **DayZ wurde nicht gefunden.**
 Unter Einstellungen den DayZ-Ordner (der Ordner mit `DayZ_BE.exe`) über **Durchsuchen** wählen.
 
@@ -328,6 +340,23 @@ Einstellungen → Hilfe bei Problemen → **Diagnose kopieren** oder **Problem m
 - Die **Spieler-Spitze** zählt nur, was dieser Launcher selbst gesehen hat. Sie ist je Spieler-PC verschieden und nicht der echte Rekord des Servers.
 - Die **Karte** ist eine Rasterkarte ohne Geländedarstellung. Ein eigenes Kartenbild lässt sich einbinden (`mapImageUrl`), das Urheberrecht daran liegt beim Betreiber.
 - Der Installer ist **nicht signiert**, Windows zeigt deshalb beim ersten Start eine Warnung.
+
+---
+
+## Versionsverlauf (Auszug)
+
+Die vollständige Liste steht im Reiter **Neuigkeiten** des Launchers und bei den [Releases](https://github.com/TankRabatt/blackout-banov-launcher/releases).
+
+| Version | Datum | Neu |
+|---|---|---|
+| **1.17.2** | 27.11.2026 | Neues Design in den Farben des Logos, Logo in Fenster, Installer und Programm-Symbol |
+| **1.17.1** | 08.11.2026 | „Mod-Liste neu lesen“, Grund und Zeitpunkt bei nicht aktueller Liste, Mods ohne Workshop-ID werden genannt |
+| **1.17.0** | 07.11.2026 | Neue Server-Mods mit Hinweisleiste und Download, „Fehlende Mods herunterladen“, automatische Erkennung beschädigter Mods mit „Mods reparieren“ |
+| **1.16.4** | 06.11.2026 | Spieler-Spitze bleibt nach Schließen und Updates erhalten |
+| **1.16.3** | 06.11.2026 | Restart-Plan (00:00, 06:00, 12:00, 18:00) mit Countdown zum nächsten Restart |
+| **1.16.1** | 01.11.2026 | Eigene Rasterkarte, deutlichere Update-Markierung bei Mods |
+| **1.16.0** | 01.11.2026 | Reiter „Karte“, „Problem melden“, Leistungs-Voreinstellungen, Verbindungstest |
+| **1.15.0** | 01.11.2026 | Willkommens-Assistent, Englisch, „Mods prüfen“, Discord-Status |
 
 ---
 

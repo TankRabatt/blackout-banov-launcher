@@ -12,6 +12,7 @@ Ausführliche Anleitung für Server-Betreiber (Konfiguration, Uptime-Agent, Mod-
 - **Spielerliste** mit Suche und „online seit“
 - **Spielerverlauf** als Diagramm (seit Launcher-Start)
 - **Mod-Check**: zeigt, welche Workshop-Mods installiert sind, öffnet fehlende direkt in der Steam-App und zeigt live „Fehlt → Lädt … → Installiert“
+- **Neue Server-Mods** erscheinen mit Hinweisleiste und Download-Button, **beschädigte Mods** werden automatisch erkannt und lassen sich mit einem Klick reparieren
 - **SPIELEN-Button**: startet `DayZ_BE.exe` mit Auto-Connect (`-connect`, `-port`, `-password`, `-name`, `-mod=…`)
 - DayZ-Ordner wird automatisch über Steam gefunden (inkl. weiterer Steam-Bibliotheken)
 - Discord-/Website-Button, IP kopieren
@@ -84,7 +85,10 @@ Der Agent liest aus dem laufenden Server-Prozess den Startparameter `-mod=…` (
 
 - `modsFromServer` (Standard `true`): Die Liste vom Server hat Vorrang vor `mods` in `server.config.json`. Mit `false` gilt nur die eigene Liste.
 - Ist der Agent gerade nicht erreichbar, nimmt der Launcher die zuletzt gelesene Liste (Zwischenspeicher), Beitritt und Start funktionieren also weiter.
-- Mod-Ordner ohne Workshop-ID in der `meta.cpp` (selbst gebaute Mods) kann der Agent nicht melden. Sie stehen unter `modsUnknown` in der Agent-Antwort `http://<Server-IP>:8089/` und müssen die Spieler manuell installieren.
+- Mod-Ordner ohne Workshop-ID in der `meta.cpp` (selbst gebaute Mods) kann der Agent nicht als Download melden. Sie stehen unter `modsUnknown` in der Agent-Antwort `http://<Server-IP>:8089/`. Der Launcher nennt sie im Mods-Reiter namentlich, die Spieler müssen sie manuell installieren.
+- **Neuer Mod auf dem Server:** Die Liste kommt aus dem laufenden Server-Prozess. Ein neu installierter Mod taucht deshalb erst **nach dem Neustart des Servers** mit dem neuen `-mod=` auf. Der Launcher zeigt dann bei jedem Spieler oben die Hinweisleiste „Neuer Mod auf dem Server“ mit **Mod herunterladen**, im Mods-Reiter ist der Mod als „Neu auf dem Server“ markiert. **Mod-Liste neu lesen** im Mods-Reiter (und das Öffnen des Reiters) holt den aktuellen Stand sofort.
+- Ist die angezeigte Liste nicht live, sagt der Launcher warum (Server offline, Agent nicht erreichbar, Liste nicht lesbar) und seit wann die Liste gilt („Zuletzt vom Server gelesen“).
+- Zeigt CFTools eine Warnung, dass das A2S-Rules-Fenster zu klein ist (Mod-Liste im Server-Browser unvollständig), kann laut CFTools der Eintrag `steamProtocolMaxDataSize = 2048` in der Server-Konfiguration helfen. Das betrifft nur die Anzeige dort, nicht den Launcher.
 - Kontrolle: Im Browser `http://<Server-IP>:8089/` öffnen. Dort steht unter `mods` die Liste mit den Workshop-IDs.
 - Nach einem Update des Agenten (neue Dateien aus `server-agent`): `install-uptime-agent.bat` erneut als Administrator starten. Es beendet den alten Agenten selbst.
 
@@ -135,7 +139,7 @@ Die Oberfläche gibt es auf Deutsch und Englisch. Standard ist „Automatisch“
 
 ### Mods prüfen und reparieren
 
-Im Mods-Reiter prüft **„Mods prüfen“**, ob jeder installierte Mod vollständig aussieht (Ordner nicht leer, `.pbo`-Dateien vorhanden und nicht 0 Byte). Beschädigte Mods werden als „Beschädigt“ markiert und können mit **„Reparieren“** neu geladen werden: Der Launcher löscht den Mod-Ordner im Workshop-Verzeichnis, bestellt den Mod bei Steam ab und neu, und wartet, bis Steam die Dateien wieder angelegt hat (Fortschritt wie beim normalen Download). Sind alle Mods in Ordnung, lassen sich auf Wunsch trotzdem alle neu laden. Steam muss laufen.
+Der Launcher prüft installierte Mods **automatisch im Hintergrund**, ob sie vollständig aussehen (Ordner nicht leer, `.pbo`-Dateien vorhanden und nicht 0 Byte). Beschädigte Mods werden rot als „Beschädigt“ markiert. Pro Mod gibt es **„Reparieren“**, oben im Reiter **„Mods reparieren (n)“** für alle beschädigten. Die manuelle Prüfung über **„Mods prüfen“** gibt es weiterhin. Beim Reparieren wird der Mod neu geladen: Der Launcher löscht den Mod-Ordner im Workshop-Verzeichnis, bestellt den Mod bei Steam ab und neu, und wartet, bis Steam die Dateien wieder angelegt hat (Fortschritt wie beim normalen Download). Sind alle Mods in Ordnung, lassen sich auf Wunsch trotzdem alle neu laden. Steam muss laufen.
 
 ### Discord-Status einrichten (Rich Presence)
 
